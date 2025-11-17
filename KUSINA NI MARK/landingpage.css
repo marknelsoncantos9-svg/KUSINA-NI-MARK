@@ -1,0 +1,318 @@
+/* landingpage.css — Transparent Wooden Design */
+
+/* --- Global Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Body Background --- */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(rgba(60, 30, 0, 0.8), rgba(40, 20, 0, 0.8)),
+    url('img/wood-bg.jpg') center/cover no-repeat fixed;
+  color: #3b2f2f;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Header --- */
+header {
+  background: rgba(59, 47, 47, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid rgba(178, 34, 34, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  border-radius: 0 0 20px 20px;
+}
+
+/* Logo Section */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgba(178, 34, 34, 0.6);
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  color: #ffe5b4;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Navigation --- */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a,
+nav button {
+  text-decoration: none;
+  color: #fff;
+  background: rgba(178, 34, 34, 0.8);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+nav a:hover,
+nav button:hover {
+  background: rgba(139, 0, 0, 0.9);
+  transform: scale(1.05);
+}
+
+/* --- Hero Section --- */
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+  color: #fffaf0;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border-radius: 25px;
+  margin: 40px auto;
+  width: 90%;
+  max-width: 1000px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #ffe5b4;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  color: #ffe5b4;
+  font-style: italic;
+}
+
+/* --- Products Section --- */
+.products {
+  text-align: center;
+  background: rgba(255, 250, 240, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 60px 20px;
+  border-top: 2px solid rgba(178, 34, 34, 0.4);
+  border-bottom: 2px solid rgba(178, 34, 34, 0.4);
+}
+
+.products h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #ffe5b4;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Products Section (Balanced Card Sizes) --- */
+.products {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 60px 20px;
+  border-top: 2px solid rgba(255, 215, 0, 0.4);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+.products h2 {
+  font-size: 2.2rem;
+  margin-bottom: 35px;
+  color: #ffe29a;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 35px;
+  justify-items: center;
+}
+
+/* Product Card */
+.product-card {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  width: 230px;
+  height: 340px; /* ✅ uniform card height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* spaces elements evenly */
+  padding: 18px;
+  text-align: center;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  color: #fffbea;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Golden glow hover */
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Image Styling */
+.product-card img {
+  width: 100%;
+  height: 160px; /* ✅ consistent image height */
+  object-fit: cover; /* keeps images nicely cropped */
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Text */
+.product-card h3 {
+  color: #ffe29a;
+  font-weight: 700;
+  margin: 5px 0;
+  font-size: 1.1rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  min-height: 42px; /* keeps title lines consistent */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card p {
+  font-size: 0.95rem;
+  color: #fffaf0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+  flex-grow: 1;
+}
+
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(59, 47, 47, 0.5);
+  backdrop-filter: blur(5px);
+  color: #ffe5b4;
+  font-size: 0.95rem;
+  border-top: 3px solid rgba(178, 34, 34, 0.4);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .product-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile Phones (480px and below) */
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    padding: 12px 15px;
+    text-align: center;
+  }
+
+  .logo-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .logo-text {
+    font-size: 1.4rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  nav a, nav button {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    margin: 20px auto;
+    padding: 40px 15px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .product-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card {
+    width: 85%;
+    height: auto;
+    padding: 15px;
+  }
+
+  .product-card img {
+    height: 140px;
+  }
+
+  footer {
+    font-size: 0.85rem;
+    padding: 15px;
+  }
+}

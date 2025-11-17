@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Kusina ni Mark</title>
+  <link rel="stylesheet" href="authstyle.css">
+  <style>
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff8f0;
+      color: #8B4513;
+      border: 2px solid #e2c299;
+      padding: 20px 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+      z-index: 1000;
+      font-weight: bold;
+      font-family: "Poppins", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Welcome Back!</h1>
+    <p>Login to your Kusina ni Mark account</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p class="redirect">Don't have an account? <a href="signup.html">Sign up</a></p>
+    </form>
+  </div>
+
+  <div id="popup" class="popup">Login successful! Redirecting...</div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const popup = document.getElementById("popup");
+
+    // --- Fixed accounts (admin + staff) ---
+    const fixedAccounts = [
+      { email: "admin@kusinanimark.com", password: "admin123", role: "admin" },
+      { email: "staff@kusinanimark.com", password: "staff123", role: "staff" }
+    ];
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Check fixed accounts first (admin & staff)
+      const fixedUser = fixedAccounts.find(
+        u => u.email === email && u.password === password
+      );
+
+      if (fixedUser) {
+        localStorage.setItem("loggedInUser", JSON.stringify(fixedUser));
+        // Record login event for role (admin/staff)
+        const roleLogins = JSON.parse(localStorage.getItem(`${fixedUser.role}Logins`)) || [];
+        roleLogins.push({ email: fixedUser.email, time: new Date().toLocaleString() });
+        localStorage.setItem(`${fixedUser.role}Logins`, JSON.stringify(roleLogins));
+        popup.style.display = "block";
+        setTimeout(() => {
+          popup.style.display = "none";
+          if (fixedUser.role === "admin") window.location.href = "admin_dashboard.html";
+          else if (fixedUser.role === "staff") window.location.href = "staff.html";
+        }, 1500);
+        return;
+      }
+
+      // Check customer accounts (from signup)
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const found = users.find(
+        u => u.email === email && u.password === password && u.role === "customer"
+      );
+
+      if (found) {
+        localStorage.setItem("loggedInUser", JSON.stringify(found));
+        // Record customer login event
+        const roleLogins = JSON.parse(localStorage.getItem(`${found.role}Logins`)) || [];
+        roleLogins.push({ email: found.email, time: new Date().toLocaleString() });
+        localStorage.setItem(`${found.role}Logins`, JSON.stringify(roleLogins));
+        popup.style.display = "block";
+        setTimeout(() => {
+          popup.style.display = "none";
+          window.location.href = "shop.html";
+        }, 1500);
+      } else {
+        alert("Invalid email or password!");
+      }
+    });
+  </script>
+</body>
+</html>

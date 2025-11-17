@@ -1,0 +1,285 @@
+/* authstyle.css */
+
+/* --- General Page Setup --- */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(rgba(90, 45, 0, 0.8), rgba(50, 25, 0, 0.8)),
+    url('img/wood-bg.jpg') center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Container --- */
+.auth-container {
+  background: rgba(255, 250, 240, 0.95);
+  border-radius: 15px;
+  padding: 40px;
+  width: 340px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  border: 2px solid #a0522d;
+  animation: fadeIn 0.8s ease-in;
+}
+
+/* --- Header Text --- */
+.auth-container h1 {
+  color: #b22222;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(100, 0, 0, 0.4);
+}
+
+.auth-container p {
+  color: #5a3e2b;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+/* --- Input Fields --- */
+.auth-container input[type="email"],
+.auth-container input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1.5px solid #8b4513;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fffdf9;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.auth-container input:focus {
+  border-color: #b22222;
+  box-shadow: 0 0 5px rgba(178, 34, 34, 0.5);
+}
+
+/* --- Role Selection --- */
+.role-select {
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-around;
+  color: #5a3e2b;
+  font-weight: 500;
+}
+
+.role-select input[type="radio"] {
+  accent-color: #b22222;
+}
+
+/* --- Button --- */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #b22222, #d2691e);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #8b0000, #a0522d);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Redirect Text --- */
+.redirect {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #5a3e2b;
+}
+
+.redirect a {
+  color: #b22222;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.redirect a:hover {
+  text-decoration: underline;
+}
+
+/* --- Popup Animation --- */
+.popup {
+  animation: popupFade 0.6s ease;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -55%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* authstyle.css */
+
+/* --- General Page Setup --- */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(rgba(90, 45, 0, 0.8), rgba(50, 25, 0, 0.8)),
+    url('wood-bg.jpg') center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Auth Container --- */
+.auth-container {
+  background: rgba(255, 250, 240, 0.95);
+  border-radius: 15px;
+  padding: 45px;
+  width: 380px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  border: 2px solid #a0522d;
+  animation: fadeIn 0.8s ease-in;
+}
+
+/* --- Header --- */
+.auth-container h1 {
+  color: #b22222;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(100, 0, 0, 0.4);
+}
+
+.auth-container p {
+  color: #5a3e2b;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+/* --- Input Fields --- */
+.auth-container input[type="text"],
+.auth-container input[type="email"],
+.auth-container input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1.5px solid #8b4513;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fffdf9;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.auth-container input:focus {
+  border-color: #b22222;
+  box-shadow: 0 0 5px rgba(178, 34, 34, 0.5);
+}
+
+/* --- Role Selection --- */
+.role-select {
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-around;
+  color: #5a3e2b;
+  font-weight: 500;
+}
+
+.role-select input[type="radio"] {
+  accent-color: #b22222;
+}
+
+/* --- Button --- */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #b22222, #d2691e);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #8b0000, #a0522d);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Redirect Text --- */
+.redirect {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #5a3e2b;
+}
+
+.redirect a {
+  color: #b22222;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.redirect a:hover {
+  text-decoration: underline;
+}
+
+/* --- Popup Message --- */
+.popup {
+  animation: popupFade 0.6s ease;
+  background: #fff9f6;
+  border: 2px solid #b22222;
+  color: #8b0000;
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  font-weight: 600;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -55%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+

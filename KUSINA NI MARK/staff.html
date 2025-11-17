@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard | Kusina ni Mark</title>
+  <link rel="stylesheet" href="staff.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .chart-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      background: rgba(255, 248, 240, 0.9);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .chart-box {
+      width: 45%;
+      min-width: 320px;
+      padding: 15px;
+      text-align: center;
+    }
+    canvas {
+      background: #fffaf3;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .chart-date {
+      font-size: 0.9rem;
+      color: #5a3c1b;
+      margin-top: 5px;
+      font-style: italic;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body>
+<header>
+  <a href="backbtnstaff.html" class="logo-link">
+    <div class="logo-container">
+      <img src="img/Luto ni Mark.jpg" alt="Kusina ni Mark Logo" class="logo-img">
+      <div class="logo-text">Kusina ni Mark - Staff</div>
+    </div>
+  </a>
+  <nav>
+    <a href="backbtnstaff.html" class="active">Back</a>
+    <a href="index.html" class="active">Log out</a>
+  </nav>
+</header>
+
+<main>
+  <section class="staff-panel">
+    <h1>Staff Dashboard</h1>
+    <p>Manage and update customer orders below.</p>
+
+    <div class="button-group">
+      <button id="analyticsBtn" class="active">Analytics</button>
+      <button id="ordersBtn">Orders</button>
+    </div>
+
+    <!-- Analytics -->
+    <div id="analyticsSection">
+      <div class="filter-controls">
+        <div class="filter-group">
+          <label for="startDate">Start Date:</label>
+          <input type="date" id="startDate">
+        </div>
+        <div class="filter-group">
+          <label for="endDate">End Date:</label>
+          <input type="date" id="endDate">
+        </div>
+        <button id="filterBtn" class="filter-btn">Apply Filter</button>
+        <button id="resetBtn" class="reset-btn">Reset</button>
+      </div>
+      <div class="chart-container">
+        <div class="chart-box">
+          <h3>Total Sales Overview</h3>
+          <p id="salesDateLabel" class="chart-date"></p>
+          <canvas id="totalSalesChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Top Selling Products</h3>
+          <canvas id="topProductsChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders -->
+    <div id="ordersSection" class="hidden">
+      <div class="orders-list">
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th>Customer Name</th>
+              <th>Address</th>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Payment</th>
+              <th>Total Price</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script>
+// Access control
+const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+if (!loggedInUser || loggedInUser.role !== "staff") {
+  alert("Access denied! Staff only.");
+  window.location.href = "login.html";
+}
+
+// Toggle sections
+document.getElementById("analyticsBtn").onclick = () => {
+  analyticsSection.classList.remove("hidden");
+  ordersSection.classList.add("hidden");
+};
+document.getElementById("ordersBtn").onclick = () => {
+  ordersSection.classList.remove("hidden");
+  analyticsSection.classList.add("hidden");
+};
+
+// Date filter handlers
+document.getElementById("filterBtn").onclick = () => {
+  const startDate = document.getElementById("startDate").value;
+  const endDate = document.getElementById("endDate").value;
+  
+  if (!startDate || !endDate) {
+    alert("Please select both start and end dates");
+    return;
+  }
+  
+  if (new Date(startDate) > new Date(endDate)) {
+    alert("Start date must be before end date");
+    return;
+  }
+  
+  applyDateFilter(startDate, endDate);
+};
+
+document.getElementById("resetBtn").onclick = () => {
+  document.getElementById("startDate").value = "";
+  document.getElementById("endDate").value = "";
+  resetDateFilter();
+};
+
+// Charts
+let totalSalesChart, topProductsChart;
+let currentDateFilter = { start: null, end: null };
+
+// Date filter functions
+function applyDateFilter(startDate, endDate) {
+  currentDateFilter.start = new Date(startDate + "T00:00:00").getTime();
+  currentDateFilter.end = new Date(endDate + "T23:59:59").getTime();
+  
+  const allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+  const filteredOrders = filterOrdersByDate(allOrders, currentDateFilter.start, currentDateFilter.end);
+  
+  updateCharts(filteredOrders);
+  updateDateLabel(startDate, endDate);
+}
+
+function resetDateFilter() {
+  currentDateFilter = { start: null, end: null };
+  const allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+  let orders = [...allOrders];
+  orders.sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
+  updateCharts(orders);
+  updateDateLabel(null, null);
+}
+
+function filterOrdersByDate(orders, startTime, endTime) {
+  return orders.filter(order => {
+    const orderTime = new Date(order.time).getTime();
+    return orderTime >= startTime && orderTime <= endTime;
+  });
+}
+
+function updateDateLabel(startDate, endDate) {
+  const label = document.getElementById("salesDateLabel");
+  if (startDate && endDate) {
+    label.textContent = `Filtered: ${startDate} to ${endDate}`;
+  } else {
+    label.textContent = "All time";
+  }
+}
+
+// ============ FIXED loadOrders() ============
+function loadOrders() {
+  ensureOrderIds();
+
+  // FIX #1 — CLONE ARRAY TO AVOID MUTATION
+  const allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+  let orders = [...allOrders];
+
+  // Sort latest first
+  orders.sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
+
+  const table = document.querySelector("#ordersTable tbody");
+  table.innerHTML = "";
+
+  if (orders.length === 0) {
+    table.innerHTML = `<tr><td colspan="8" style="text-align:center;">No orders yet.</td></tr>`;
+    return;
+  }
+
+  let filteredOrders = orders;
+
+  filteredOrders.forEach(order => {
+    // FIX #2 — CORRECT INDEX MAPPING BACK TO ORIGINAL
+    const origIndex = allOrders.findIndex(o => o.id === order.id);
+
+    // Get quantity - either from stored quantity field or parse from items string
+    let totalQty = 0;
+    if (order.quantity) {
+      totalQty = order.quantity;
+    } else if (order.items) {
+      // Fallback: Parse quantities from items string for older orders
+      const quantities = order.items.match(/\(×(\d+)\)/g);
+      if (quantities) {
+        totalQty = quantities.reduce((sum, q) => {
+          const num = parseInt(q.match(/\d+/)[0]);
+          return sum + num;
+        }, 0);
+      }
+    }
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${order.customer || "N/A"}</td>
+      <td>${order.address || "N/A"}</td>
+      <td>${order.items || order.item || "N/A"}</td>
+      <td>${totalQty || "-"}</td>
+      <td>${order.payment}</td>
+      <td>₱${order.total.toFixed(2)}</td>
+      <td>${order.status}</td>
+
+      <td>
+        <select onchange="updateStatus(${origIndex}, this.value)">
+          <option value="Preparing" ${order.status === "Preparing" ? "selected" : ""}>Preparing</option>
+          <option value="Out for Delivery" ${order.status === "Out for Delivery" ? "selected" : ""}>Out for Delivery</option>
+          <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
+        </select>
+      </td>
+    `;
+
+    table.appendChild(row);
+  });
+
+  updateCharts(filteredOrders);
+}
+
+// ============ FIXED updateStatus() ============
+function updateStatus(index, newStatus) {
+
+  let allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+
+  if (!allOrders[index]) return;
+
+  allOrders[index].status = newStatus;
+
+  localStorage.setItem("allOrders", JSON.stringify(allOrders));
+
+  // Update customer order history
+  const email = allOrders[index].email;
+  if (email) {
+    let userOrders = JSON.parse(localStorage.getItem(email + "_orders")) || [];
+    userOrders = userOrders.map(o => {
+      if (o.id === allOrders[index].id) o.status = newStatus;
+      return o;
+    });
+    localStorage.setItem(email + "_orders", JSON.stringify(userOrders));
+  }
+
+  loadOrders();
+}
+
+// Assign ID to old orders
+function ensureOrderIds() {
+  let allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+  let changed = false;
+
+  allOrders.forEach(o => {
+    if (!o.id) {
+      o.id = Date.now() + "-" + Math.random().toString(36).substring(2, 7);
+      changed = true;
+    }
+  });
+
+  if (changed) {
+    localStorage.setItem("allOrders", JSON.stringify(allOrders));
+  }
+}
+
+// Charts update
+function updateCharts(orders) {
+  const delivered = orders.filter(o => o.status === "Delivered");
+
+  const totalSales = delivered.reduce((sum, o) => sum + o.total, 0);
+
+  if (totalSalesChart) totalSalesChart.destroy();
+  totalSalesChart = new Chart(document.getElementById("totalSalesChart"), {
+    type: "bar",
+    data: {
+      labels: ["Total Sales"],
+      datasets: [{ data: [totalSales], backgroundColor: "#a47148" }]
+    }
+  });
+
+  // product ranking - parse individual products
+  const productCounts = {};
+  delivered.forEach(o => {
+    let items = [];
+    
+    if (o.items) {
+      // Parse cart items like "Product A (×2), Product B (×1)" into individual products
+      const itemList = o.items.split(", ");
+      itemList.forEach(item => {
+        // Extract product name and quantity: "Product A (×2)" -> name: "Product A", qty: 2
+        const match = item.match(/^(.*?)\s*\(×(\d+)\)$/);
+        if (match) {
+          const name = match[1].trim();
+          const qty = parseInt(match[2]);
+          productCounts[name] = (productCounts[name] || 0) + qty;
+        }
+      });
+    } else if (o.item) {
+      // Single item purchase
+      productCounts[o.item] = (productCounts[o.item] || 0) + (o.quantity || 1);
+    }
+  });
+
+  if (topProductsChart) topProductsChart.destroy();
+  topProductsChart = new Chart(document.getElementById("topProductsChart"), {
+    type: "bar",
+    data: {
+      labels: Object.keys(productCounts),
+      datasets: [{
+        data: Object.values(productCounts),
+        backgroundColor: "#d9a066"
+      }]
+    }
+  });
+}
+
+// Real-time sync
+window.addEventListener("storage", e => {
+  if (e.key === "allOrders") loadOrders();
+});
+
+// Initial load
+loadOrders();
+
+</script>
+
+</body>
+</html>

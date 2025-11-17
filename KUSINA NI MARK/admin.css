@@ -1,0 +1,248 @@
+/* --- RESET --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --- BODY / BACKGROUND --- */
+body {
+  background: linear-gradient(rgba(90, 45, 0, 0.85), rgba(50, 25, 0, 0.85)),
+    url('img/wood-bg.jpg') center/cover no-repeat;
+  color: #3b2f2f;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- HEADER --- */
+header {
+background: rgba(59, 47, 47, 0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid #b22222;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #b22222;
+}
+
+.header-left h1 {
+  font-size: 1.6rem;
+  color: #ffe5b4;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(100, 0, 0, 0.4);
+}
+
+.header-right a {
+  text-decoration: none;
+  color: #fff;
+  background: rgba(178, 34, 34, 0.8);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.header-right a:hover {
+  background: rgba(178, 34, 34, 0.8);
+  transform: scale(1.05);
+}
+
+/* --- MAIN --- */
+main {
+  flex: 1;
+  padding: 40px 60px;
+}
+
+/* --- ADMIN PANEL --- */
+.admin-panel {
+background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(178, 34, 34, 0.6);
+}
+
+.admin-panel h1 {
+  text-align: center;
+  color: #ffe5b4;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(80, 20, 20, 0.4);
+}
+
+.admin-panel p {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #3b2f2f;
+  font-style: italic;
+}
+
+/* --- BUTTON GROUP --- */
+.button-group {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.button-group button {
+  background: linear-gradient(135deg, #593a00, #d2691e);
+  color: #fffaf0;
+  border: none;
+  padding: 12px 25px;
+  margin: 0 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button-group button:hover {
+  background: linear-gradient(135deg, #593a00, #d2691e);
+  transform: scale(1.05);
+}
+
+/* --- ADD ITEM FORM --- */
+.add-item-form {
+  background: rgba(255, 255, 240, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 12px;
+  border: 2px solid rgba(160, 82, 45, 0.6);
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.add-item-form h2 {
+  color: #b22222;
+  margin-bottom: 15px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(100, 0, 0, 0.3);
+}
+
+#addItemForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+#addItemForm input,
+#addItemForm button {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #a0522d;
+  outline: none;
+  font-size: 1rem;
+}
+
+#addItemForm input {
+  flex: 1;
+  background: rgba(255, 250, 240, 0.8);
+  color: #3b2f2f;
+}
+
+#addItemForm button {
+  background: linear-gradient(135deg, #593a00, #d2691e);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#addItemForm button:hover {
+  background: linear-gradient(135deg, #593a00, #d2691e);
+  transform: scale(1.05);
+}
+
+/* --- TABLES --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 250, 240, 0.6);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+thead {
+  background: linear-gradient(135deg, #b22222, #d2691e);
+  color: #fffaf0;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid rgba(139, 69, 19, 0.3);
+}
+
+tr:hover {
+  background: rgba(255, 228, 196, 0.4);
+}
+
+/* --- DELETE BUTTON --- */
+button.delete {
+  background: linear-gradient(135deg, #593a00, #d2691e);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button.delete:hover {
+  background: #8b0000;
+  transform: scale(1.05);
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(59, 47, 47, 0.8);
+  backdrop-filter: blur(10px);
+  color: #fffaf0;
+  font-size: 0.95rem;
+  border-top: 3px solid #b22222;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .button-group button {
+    margin: 8px 5px;
+  }
+
+  #addItemForm {
+    flex-direction: column;
+  }
+}

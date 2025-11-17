@@ -1,0 +1,185 @@
+/* gcash.css - GCash-like modal styling */
+.gcash-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.gcash-modal.show {
+  display: flex;
+}
+
+.gcash-card {
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(180deg,#fff 0%, #f7fbff 100%);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(10,10,20,0.35);
+  overflow: hidden;
+  position: relative;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.gcash-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #333;
+}
+
+.gcash-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+}
+
+.gcash-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.gcash-header h3 {
+  margin: 0;
+  color: #0b5d3b; /* GCASH green accent */
+  font-size: 1.15rem;
+}
+
+.gcash-body {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 8px 4px 18px;
+  flex-wrap: wrap;
+}
+
+/* QR area */
+.gcash-qr {
+  flex: 0 0 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px dashed rgba(0,0,0,0.06);
+}
+
+.gcash-qr img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* Info column */
+.gcash-info {
+  flex: 1 1 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.info-row label {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.info-row .value {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-weight:700;
+  color:#111;
+}
+
+.copy-btn {
+  background: #0b5d3b;
+  color: white;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.copy-btn:hover {
+  opacity: 0.9;
+}
+
+/* tip box and input */
+.gcash-tip {
+  font-size: 0.9rem;
+  color: #444;
+  margin-top: 6px;
+}
+
+#gashRef, #gcashRef { /* fallback in case of typos */
+  width: 100%;
+}
+
+#gcashRef {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.gcash-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background: #0b5d3b;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-muted {
+  background: transparent;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* small screens */
+@media (max-width: 720px) {
+  .gcash-body { flex-direction: column; align-items: center; }
+  .gcash-qr { flex-basis: auto; }
+  .gcash-info { width: 100%; }
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kusina ni Mark</title>
+  <link rel="stylesheet" href="landingpage.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Popup background overlay */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-box {
+      background: #fff;
+      color: #333;
+      padding: 25px 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .popup-box h3 {
+      margin: 0 0 10px;
+      color: #e0a800;
+    }
+
+    .popup-box p {
+      margin-bottom: 20px;
+    }
+
+    .popup-box button {
+      background-color: #f1c40f;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .popup-box button:hover {
+      background-color: #d4ac0d;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Map Section Styling */
+    .map-section {
+      background: #f5f0e1;
+      padding: 50px 20px;
+      text-align: center;
+      border-top: 6px solid #7b4b28;
+      border-bottom: 6px solid #7b4b28;
+    }
+
+    .map-section h2 {
+      font-size: 2em;
+      color: #4a2c13;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px #cfa36a;
+    }
+
+    .map-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .map-container iframe {
+      width: 90%;
+      max-width: 900px;
+      height: 450px;
+      border: 5px solid #4a2c13;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Footer Contact Section */
+    footer {
+      background: #5a3825;
+      color: #f1e0c6;
+      text-align: center;
+      padding: 30px 15px;
+      border-top: 6px solid #3a1f0e;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-contact {
+      margin-bottom: 20px;
+    }
+
+    .footer-contact p {
+      margin: 5px 0;
+      font-size: 15px;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+    }
+
+    .social-icons a {
+      color: #f1e0c6;
+      margin: 0 10px;
+      font-size: 22px;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #f8d36e;
+    }
+
+    footer p.copy {
+      font-size: 14px;
+      margin-top: 15px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="img/Luto ni Mark.jpg" alt="Kusina ni Mark Logo" class="logo-img">
+      <div class="logo-text">Kusina ni Mark</div>
+    </div>
+    <nav>
+      <a href="login.html" class="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Kusina ni Mark</h1>
+    <p>Kusina ni Mark — Sarap na Parang Luto ni Nanay!</p>
+  </section>
+
+  <section class="products">
+    <h2>Our Best Sellers</h2>
+    <div class="product-container">
+      <div class="product-card">
+        <img src="img/chicken adobo.jpg" alt="Chicken Adobo">
+        <h3>Chicken Adobo</h3>
+        <p>Classic soy-garlic goodness simmered to perfection.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="img/pork sinigang.jpg" alt="Sinigang">
+        <h3>Pork Sinigang</h3>
+        <p>A tangy tamarind soup perfect for your cravings.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="img/karekare.jpg" alt="Kare-Kare">
+        <h3>Kare-Kare</h3>
+        <p>Rich peanut stew with tender beef and fresh vegetables.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="img/sisig.jpg" alt="Sisig">
+        <h3>Sisig</h3>
+        <p>Sizzling pork bits mixed with creamy mayo and calamansi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <h2>Visit Us in Pulang Lupa, Mabini, Batangas</h2>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3879.791419760634!2d120.89856577574273!3d13.724056286673013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bdb4a8a2b233c1%3A0xe22e9b52a9a030ac!2sPulang%20Lupa%2C%20Mabini%2C%20Batangas!5e0!3m2!1sen!2sph!4v1730669445000!5m2!1sen!2sph"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Footer with Contact Info -->
+  <footer>
+    <div class="footer-contact">
+      <p><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:kusinanimark@gmail.com" style="color:#f8d36e;">kusinanimark@gmail.com</a></p>
+      <p><i class="fa-solid fa-phone"></i> Phone: <a href="tel:+639954288244" style="color:#f8d36e;">+63 995 428 8244</a></p>
+      <p><i class="fa-solid fa-location-dot"></i> Address: Pulang Lupa, Mabini, Batangas</p>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+    </div>
+
+    <p class="copy">© 2025 Kusina ni Mark | Mura na Masarap pa!</p>
+  </footer>
+
+  <!-- Popup -->
+  <div id="popupOverlay" class="popup-overlay">
+    <div class="popup-box">
+      <h3>Login Required</h3>
+      <p>Please log in first to continue shopping!</p>
+      <button id="closePopupBtn">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    const buyNowBtn = document.getElementById("buyNowHeaderBtn");
+    const popupOverlay = document.getElementById("popupOverlay");
+    const closePopupBtn = document.getElementById("closePopupBtn");
+
+    if (buyNowBtn) {
+      buyNowBtn.addEventListener("click", () => {
+        if (loggedInUser && loggedInUser.role === "customer") {
+          window.location.href = "shop.html";
+        } else {
+          popupOverlay.style.display = "flex";
+        }
+      });
+    }
+
+    closePopupBtn.addEventListener("click", () => {
+      popupOverlay.style.display = "none";
+    });
+  </script>
+</body>
+</html>

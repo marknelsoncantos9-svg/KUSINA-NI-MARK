@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kusina ni Mark | Shop</title>
+  <link rel="stylesheet" href="shop.css">
+  <style>
+    /* --- Lutong Bahay Themed Modals --- */
+    .gcash-modal, .success-popup, .cod-popup, .orders-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    @keyframes pop {
+      from { transform: translateY(15px) scale(0.95); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #fffaf3 0%, #fff3e2 100%);
+      border: 2px solid #e2c299;
+      border-radius: 18px;
+      width: 380px;
+      max-width: 92%;
+      padding: 28px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: pop 0.3s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .modal-box h3 {
+      margin: 8px 0;
+      color: #8B4513;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .modal-box p {
+      color: #4a3b2a;
+      margin: 8px 0;
+      font-size: 0.95rem;
+      line-height: 1.4em;
+    }
+
+    .modal-box .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #f5c542;
+      color: #4a3b2a;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+
+    .btn-primary:hover {
+      background: #e6b731;
+    }
+
+    .btn-muted {
+      background: #f3d7b4;
+      color: #4a3b2a;
+      border: 1px solid #e2c299;
+    }
+
+    .btn-muted:hover {
+      background: #eecfa1;
+    }
+
+    .checkout-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .checkout-box {
+      background: linear-gradient(180deg, #fffaf3 0%, #fff3e2 100%);
+      border: 2px solid #e2c299;
+      padding: 24px;
+      border-radius: 16px;
+      width: 420px;
+      max-width: 94%;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .checkout-box h2 {
+      color: #8B4513;
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    /* Orders Modal */
+    .orders-list {
+      max-height: 300px;
+      overflow-y: auto;
+      text-align: left;
+      font-size: 0.9rem;
+      color: #4a3b2a;
+      margin-top: 10px;
+    }
+
+    .order-item {
+      border-bottom: 1px solid #e2c299;
+      padding: 8px 0;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+    }
+
+    .view-orders-btn {
+      display: inline-block;
+      margin: 15px auto;
+      background: #f5c542;
+      color: #4a3b2a;
+      font-weight: 600;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .view-orders-btn:hover {
+      background: #e6b731;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="backbtnshop.html" class="logo-link">
+      <div class="logo-container">
+        <img src="img/Luto ni Mark.jpg" alt="Kusina ni Mark Logo" class="logo-img">
+        <div class="logo-text">Kusina ni Mark - Shop</div>
+      </div>
+    </a>
+    <nav>
+      <a href="backbtnshop.html" class="active">Back</a>
+      <button class="view-orders-btn" onclick="openOrders()">My Orders</button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+      <a href="index.html" class="active" onclick="logout()">Log out</a>
+    </nav>
+  </header>
+
+  <section class="shop">
+    <h1>Our Menu</h1>
+    <div class="product-container" id="shopItems"></div>
+  </section>
+
+          <!-- Orders will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<!-- === CHECKOUT MODAL === -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-container">
+    <h2>Checkout Order</h2>
+
+    <div class="checkout-content">
+      <div class="order-details">
+        <p id="orderSummary"></p>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="customerName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+  <label>Barangay</label>
+  <select id="barangay" required>
+    <option value="">Select Barangay</option>
+
+    <option value="Anilao Proper">Anilao Proper</option>
+    <option value="Anilao East">Anilao East</option>
+    <option value="Bagalangit">Bagalangit</option>
+    <option value="Bulacan">Bulacan</option>
+    <option value="Calamias">Calamias</option>
+    <option value="Estrella">Estrella</option>
+    <option value="Gasang">Gasang</option>
+    <option value="Laurel">Laurel</option>
+    <option value="Ligaya">Ligaya</option>
+    <option value="Mainaga">Mainaga</option>
+    <option value="Mainit">Mainit</option>
+    <option value="Majuben">Majuben</option>
+    <option value="Malimatoc I">Malimatoc I</option>
+    <option value="Malimatoc II">Malimatoc II</option>
+    <option value="Nag-Iba">Nag-Iba</option>
+    <option value="Pilahan">Pilahan</option>
+    <option value="Poblacion">Poblacion</option>
+    <option value="Pulang Lupa">Pulang Lupa</option>
+    <option value="Pulong Anahao">Pulong Anahao</option>
+    <option value="Pulong Balibaguhan">Pulong Balibaguhan</option>
+    <option value="Pulong Niogan">Pulong Niogan</option>
+    <option value="Saguing">Saguing</option>
+    <option value="Sampaguita">Sampaguita</option>
+    <option value="San Francisco">San Francisco</option>
+    <option value="San Jose">San Jose</option>
+    <option value="San Juan">San Juan</option>
+    <option value="San Teodoro">San Teodoro</option>
+    <option value="Santa Ana">Santa Ana</option>
+    <option value="Santa Mesa">Santa Mesa</option>
+    <option value="Santo Niño">Santo Niño</option>
+    <option value="Santo Tomas">Santo Tomas</option>
+    <option value="Solo">Solo</option>
+    <option value="Talaga Proper">Talaga Proper</option>
+    <option value="Talaga East">Talaga East</option>
+
+  </select>
+</div>
+
+
+        <div class="form-row">
+          <div class="form-group half">
+            <label>Quantity</label>
+            <input type="number" id="orderQuantity" min="1" value="1">
+          </div>
+
+          <div class="form-group half">
+            <label>Payment Method</label>
+            <select id="paymentMethod">
+              <option value="cod">Cash on Delivery</option>
+              <option value="gcash">GCash</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Address Details</label>
+          <textarea id="deliveryAddress" placeholder="House No., Landmark, etc."></textarea>
+        </div>
+
+        <div class="price-summary">
+          <p><span>Subtotal:</span> <span id="subtotal">₱0.00</span></p>
+          <p><span>Shipping Fee:</span> <span>₱38.00</span></p>
+          <p class="total"><strong>Total:</strong> <span id="finalTotal">₱0.00</span></p>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn-primary" onclick="confirmOrder()">Confirm Order</button>
+          <button type="button" class="btn-cancel" onclick="closeCheckout()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- === GCash Modal (Centered Logo) === -->
+<div class="modal-overlay" id="gcashModal">
+  <div class="modal-container simple">
+    <img src="img/gcash.png" alt="GCash Logo" class="modal-logo">
+    <h3>GCash Payment</h3>
+    <p>Amount to Pay: <strong id="gcashAmount">₱0.00</strong></p>
+    <img src="img/qr.jpg" alt="GCash QR" class="qr-img">
+    <p>Scan this QR code to pay via GCash, then click confirm once done.</p>
+    <div class="modal-buttons">
+      <button class="btn-primary" onclick="finishPayment()">Confirm</button>
+      <button class="btn-cancel" onclick="closeGCash()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- === COD Popup (Centered Logo) === -->
+<div class="modal-overlay" id="codPopup">
+  <div class="modal-container simple">
+    <img src="img/cod.png" alt="COD Icon" class="modal-logo">
+    <h3>Cash on Delivery</h3>
+    <p>Your order is confirmed!</p>
+    <p>Please prepare <strong>₱<span id="codTotal"></span></strong> (includes ₱38 shipping fee).</p>
+    <div class="modal-buttons">
+      <button class="btn-primary" onclick="closeCODPopup()">Okay</button>
+    </div>
+  </div>
+</div>
+
+<!-- === Success Popup (Unified Design) === -->
+<div class="modal-overlay" id="successPopup">
+  <div class="modal-container simple">
+    <img src="img/gcash.png" alt="Payment Success" class="modal-logo">
+    <h3>Payment Successful!</h3>
+    <p>Thank you for ordering with <strong>Kusina ni Mark</strong>!</p>
+    <div class="modal-buttons">
+      <button class="btn-primary" onclick="closeSuccessPopup()">Okay</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- === My Orders Modal === -->
+<div class="modal-overlay" id="ordersModal">
+  <div class="modal-container">
+    <h3>My Orders</h3>
+    <div class="orders-list" id="ordersList"></div>
+    <button class="btn-primary" onclick="closeOrders()">Close</button>
+  </div>
+</div>
+
+<!-- === Shopping Cart Modal === -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-container">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-list" id="cartList"></div>
+    <div id="cartEmpty" style="text-align:center;color:#666;">Your cart is empty</div>
+
+    <div class="cart-footer">
+      <div id="cartSummary" style="display:none;" class="cart-totals"> 
+        <div>Subtotal</div>
+        <div>₱<span id="cartTotalPrice">0.00</span></div>
+      </div>
+
+      <div class="modal-buttons" id="cartButtons" style="display:none;">
+        <button class="btn-primary" onclick="checkoutCart()">Proceed to Checkout</button>
+        <button class="btn-cancel" onclick="closeCart()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add-to-cart notification -->
+<div id="cartNotification" class="cart-notification">
+  <div class="notification-content"><span class="notification-icon">✓</span><span id="notificationText">Item added to cart!</span></div>
+</div>
+
+
+  <footer>
+    <p>© 2025 Kusina ni Mark | Mura na, Masarap pa!</p>
+  </footer>
+
+  <script>
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  if (!loggedInUser || loggedInUser.role !== "customer") {
+    alert("Please log in as a customer to view the shop.");
+    window.location.href = "index.html";
+  }
+
+  // --- Product rendering and cart functionality restored ---
+  let currentItem = null;
+
+  function loadShopItems() {
+    const items = JSON.parse(localStorage.getItem("products")) || [];
+    const container = document.getElementById("shopItems");
+    container.innerHTML = items.length
+      ? ""
+      : '<p class="no-items">No menu items available.</p>';
+
+    items.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.classList.add("product-card");
+      card.innerHTML = `
+        <div class="product-media"><img src="${item.image}" alt="${item.name}"></div>
+        <div class="product-info">
+          <h3 class="product-title">${item.name}</h3>
+          <p class="product-desc">${item.description || ''}</p>
+          <div class="product-bottom">
+            <div class="price">₱${parseFloat(item.price).toFixed(2)}</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn-buy" onclick="buyItem(${index})">Buy Now</button>
+            <button class="btn-cart" onclick="addToCart(${index})">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    updateCartCount();
+  }
+
+  function buyItem(index) {
+    const items = JSON.parse(localStorage.getItem("products")) || [];
+    currentItem = items[index];
+    // per-card quantity removed — default to 1
+    localStorage.setItem("selectedOrder", JSON.stringify(currentItem));
+    document.getElementById("orderQuantity").value = 1;
+    openCheckout(currentItem);
+  }
+
+  function openCheckout(item) {
+    document.getElementById("checkoutModal").style.display = "flex";
+    document.getElementById("orderSummary").innerText = `You are buying: ${item.name}`;
+    updateTotal();
+  }
+
+  function closeCheckout() {
+    document.getElementById("checkoutModal").style.display = "none";
+  }
+
+  function updateTotal() {
+    const qty = parseInt(document.getElementById("orderQuantity").value) || 1;
+    const shipping = 38;
+    const price = currentItem ? currentItem.price : 0;
+    const subtotal = price * qty;
+    const finalTotal = subtotal + shipping;
+    document.getElementById("subtotal").textContent = `₱${subtotal.toFixed(2)}`;
+    document.getElementById("finalTotal").textContent = `₱${finalTotal.toFixed(2)}`;
+  }
+
+  // cart utilities
+  function addToCart(index) {
+    const items = JSON.parse(localStorage.getItem("products")) || [];
+    const item = items[index];
+    // per-card quantity removed — default to 1
+    const qty = 1;
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existingItem = cart.find(c => c.id === index);
+    if (existingItem) existingItem.quantity += qty;
+    else cart.push({ id: index, name: item.name, price: item.price, image: item.image, quantity: qty });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    showCartNotification(`${item.name} added to cart!`);
+  }
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const count = cart.reduce((s, it) => s + (it.quantity || 0), 0);
+    const el = document.getElementById("cartCount");
+    if (el) el.textContent = count;
+  }
+
+  function openCart() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartList = document.getElementById("cartList");
+    const cartEmpty = document.getElementById("cartEmpty");
+    const cartSummary = document.getElementById("cartSummary");
+    const cartButtons = document.getElementById("cartButtons");
+    cartList.innerHTML = "";
+    if (cart.length === 0) {
+      cartEmpty.style.display = 'block'; cartSummary.style.display='none'; cartButtons.style.display='none';
+    } else {
+      cartEmpty.style.display = 'none'; cartSummary.style.display='block'; cartButtons.style.display='flex';
+      cartList.innerHTML = cart.map((it, i) => `
+        <div class="cart-item">
+          <img src="${it.image}" class="cart-item-img">
+          <div class="cart-item-info">
+            <h4>${it.name}</h4>
+            <p>₱${it.price} × ${it.quantity} = ₱${(it.price*it.quantity).toFixed(2)}</p>
+            <div class="cart-item-qty">
+              <button onclick="updateCartQty(${i}, -1)">−</button>
+              <span>${it.quantity}</span>
+              <button onclick="updateCartQty(${i}, 1)">+</button>
+              <button class="btn-remove" onclick="removeFromCart(${i})">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const total = cart.reduce((s,it)=> s + it.price*it.quantity,0);
+      document.getElementById('cartTotalPrice').textContent = total.toFixed(2);
+    }
+    document.getElementById('cartModal').style.display = 'flex';
+  }
+
+  function closeCart(){ document.getElementById('cartModal').style.display='none'; }
+
+  function updateCartQty(index, delta){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (!cart[index]) return;
+    cart[index].quantity += delta;
+    if (cart[index].quantity <= 0) cart.splice(index,1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount(); openCart();
+  }
+
+  function removeFromCart(index){ let cart = JSON.parse(localStorage.getItem('cart')) || []; cart.splice(index,1); localStorage.setItem('cart', JSON.stringify(cart)); updateCartCount(); openCart(); }
+
+  function checkoutCart(){
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (cart.length === 0) { showCartNotification('Cart is empty'); return; }
+    // store checkout items and open checkout modal
+    localStorage.setItem('checkoutItems', JSON.stringify(cart));
+    closeCart();
+    openCartCheckout();
+  }
+
+  function openCartCheckout(){
+    document.getElementById('checkoutModal').style.display = 'flex';
+    const cart = JSON.parse(localStorage.getItem('checkoutItems')) || [];
+    const summary = cart.map(i=> `${i.name} (×${i.quantity})`).join(', ');
+    document.getElementById('orderSummary').innerHTML = `<strong>Items:</strong> ${summary}`;
+    // set subtotal/total
+    const subtotal = cart.reduce((s,i) => s + i.price*i.quantity, 0);
+    document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+    document.getElementById('finalTotal').textContent = `₱${(subtotal+38).toFixed(2)}`;
+  }
+
+  function showCartNotification(msg){ const n = document.getElementById('cartNotification'); if(!n) return; document.getElementById('notificationText').textContent = msg; n.classList.add('show'); setTimeout(()=> n.classList.remove('show'),2000); }
+
+  // Recalculate when quantity changes in checkout
+  document.addEventListener('input', (e)=>{ if(e.target && e.target.id==='orderQuantity') updateTotal(); });
+
+  function confirmOrder(){
+    const customerName = document.getElementById('customerName').value.trim();
+    const address = document.getElementById('deliveryAddress').value.trim();
+    const payment = document.getElementById('paymentMethod').value;
+    if(!customerName) return alert('Please enter your full name.');
+    if(!address) return alert('Please enter your delivery address.');
+
+    const checkoutItems = JSON.parse(localStorage.getItem('checkoutItems')) || [];
+    let totalPrice = 0; let itemSummary = ''; let totalQuantity = 0;
+    if(checkoutItems.length>0){
+      totalPrice = checkoutItems.reduce((s,i)=> s + i.price*i.quantity,0) + 38;
+      itemSummary = checkoutItems.map(i=> `${i.name} (×${i.quantity})`).join(', ');
+      totalQuantity = checkoutItems.reduce((s,i)=> s + i.quantity,0);
+    } else {
+      const quantity = parseInt(document.getElementById('orderQuantity').value) || 1;
+      const order = currentItem;
+      totalPrice = order.price * quantity + 38;
+      itemSummary = quantity>1 ? `${order.name} (×${quantity})` : order.name;
+      totalQuantity = quantity;
+    }
+
+    const timestamp = new Date().toLocaleString();
+    const newOrder = { id: Date.now().toString() + '-' + Math.random().toString(36).slice(2,7), time: timestamp, customer: customerName, email: loggedInUser? loggedInUser.email:'', items: itemSummary, quantity: totalQuantity, total: totalPrice, address, payment, status: 'Preparing' };
+    const allOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+    allOrders.push(newOrder); localStorage.setItem('allOrders', JSON.stringify(allOrders));
+    // clear cart if used
+    if(checkoutItems.length>0){ localStorage.removeItem('cart'); localStorage.removeItem('checkoutItems'); updateCartCount(); }
+    closeCheckout();
+    if(payment==='gcash'){ document.getElementById('gcashAmount').textContent = `₱${totalPrice.toFixed(2)}`; document.getElementById('gcashModal').style.display='flex'; }
+    else{ document.getElementById('codTotal').textContent = totalPrice.toFixed(2); document.getElementById('codPopup').style.display='flex'; }
+  }
+
+  function openOrders() {
+    const allOrders = JSON.parse(localStorage.getItem("allOrders")) || [];
+    const list = document.getElementById("ordersList");
+    const userOrders = allOrders.filter(o => o.email === loggedInUser.email);
+    list.innerHTML = userOrders.length
+      ? userOrders.map(o => {
+          const title = o.items || o.item || 'N/A';
+          const qtyDisplay = o.quantity ? ` (Qty: ${o.quantity})` : '';
+          return `
+        <div class="order-item">
+          <strong>${title}${qtyDisplay}</strong> - ₱${o.total}<br>
+          <small>${o.time}</small><br>
+          <em>Status: ${o.status}</em>
+        </div>`;
+        }).join("")
+      : "<p>No orders yet.</p>";
+    document.getElementById("ordersModal").style.display = "flex";
+  }
+
+  function closeOrders() {
+    document.getElementById("ordersModal").style.display = "none";
+  }
+
+  function closeGCash() {
+    document.getElementById("gcashModal").style.display = "none";
+  }
+
+  function finishPayment() {
+    document.getElementById("gcashModal").style.display = "none";
+    document.getElementById("successPopup").style.display = "flex";
+  }
+
+  function closeCODPopup() {
+    document.getElementById("codPopup").style.display = "none";
+  }
+
+  function closeSuccessPopup() {
+    document.getElementById("successPopup").style.display = "none";
+  }
+
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+  }
+
+  loadShopItems();
+</script>
+
+</body>
+</html>

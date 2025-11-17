@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Kusina ni Mark</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <a href="backbtndashboard.html" class="logo-link">
+      <img src="img/Luto ni Mark.jpg" alt="Kusina ni Mark Logo" class="logo-img">
+    </a>
+    <h1>Kusina ni Mark - Admin</h1>
+  </div>
+  <div class="header-right">
+    <a href="backbtndashboard.html">Back</a>
+    <a href="index.html">Log out</a>
+  </div>
+</header>
+
+<main>
+  <section class="admin-panel">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your menu products and track login activity below.</p>
+
+    <div class="button-group">
+      <button onclick="toggleSection('menuManager')">Manage Menu</button>
+      <button onclick="toggleSection('loginHistoryTable')">View Login History</button>
+    </div>
+
+    <!-- Menu Manager -->
+    <div id="menuManager">
+      <div class="add-item-form">
+        <h2>Add New Product</h2>
+        <form id="addItemForm">
+          <input type="text" id="itemName" placeholder="Item Name" required>
+          <input type="number" id="itemPrice" placeholder="Price (₱)" required>
+          <input type="file" id="itemImage" accept="image/*" required>
+          <button type="submit">Add Product</button>
+        </form>
+      </div>
+
+      <div class="items-list">
+        <h2>Current Menu Items</h2>
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Login History Table -->
+    <div id="loginHistoryTable">
+      <h2>Login History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+  // --- TOGGLE BETWEEN SECTIONS ---
+  function toggleSection(sectionId) {
+    document.getElementById("menuManager").style.display = "none";
+    document.getElementById("loginHistoryTable").style.display = "none";
+    document.getElementById(sectionId).style.display = "block";
+  }
+
+  // --- LOAD MENU ITEMS ---
+  function loadItems() {
+    const items = JSON.parse(localStorage.getItem('products')) || [];
+    const tableBody = document.querySelector('#productTable tbody');
+    tableBody.innerHTML = '';
+
+    items.forEach((item, index) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td><img src="${item.image}" alt="${item.name}" width="80"></td>
+        <td>${item.name}</td>
+        <td>₱${item.price}</td>
+        <td><button class="delete" onclick="deleteItem(${index})">Delete</button></td>
+      `;
+      tableBody.appendChild(row);
+    });
+  }
+
+  // --- ADD NEW ITEM ---
+  document.getElementById('addItemForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('itemName').value;
+    const price = document.getElementById('itemPrice').value;
+    const imageFile = document.getElementById('itemImage').files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      const imageBase64 = event.target.result;
+      const newItem = { name, price, image: imageBase64 };
+
+      const items = JSON.parse(localStorage.getItem('products')) || [];
+      items.push(newItem);
+      localStorage.setItem('products', JSON.stringify(items));
+      document.getElementById('addItemForm').reset();
+      loadItems();
+    };
+    reader.readAsDataURL(imageFile);
+  });
+
+  // --- DELETE ITEM ---
+  function deleteItem(index) {
+    const items = JSON.parse(localStorage.getItem('products')) || [];
+    items.splice(index, 1);
+    localStorage.setItem('products', JSON.stringify(items));
+    loadItems();
+  }
+
+  // --- LOAD LOGIN HISTORY ---
+  function loadLoginHistory() {
+    const roles = ["admin", "staff", "customer"];
+    const allEntries = [];
+
+    roles.forEach(role => {
+      const logins = JSON.parse(localStorage.getItem(`${role}Logins`)) || [];
+      logins.forEach((entry, index) => {
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+        const userData = users.find(u => u.email === entry.email && u.role === role);
+        // If userData exists use its password, otherwise show a placeholder so fixed accounts still appear
+        const password = userData ? userData.password : (entry.password || '—');
+        allEntries.push({
+          role,
+          email: entry.email,
+          password,
+          time: entry.time,
+          index,
+          roleKey: role
+        });
+      });
+    });
+
+    allEntries.sort((a, b) => new Date(b.time) - new Date(a.time));
+
+    const historyBody = document.getElementById("historyBody");
+    historyBody.innerHTML = "";
+
+    allEntries.forEach(entry => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${entry.role}</td>
+        <td>${entry.email}</td>
+        <td>${entry.password}</td>
+        <td>${entry.time}</td>
+        <td><button class="delete" onclick="deleteLogin('${entry.roleKey}', '${entry.email}', '${entry.time}')">Remove</button></td>
+      `;
+      historyBody.appendChild(row);
+    });
+  }
+
+  // --- DELETE LOGIN HISTORY ITEM ---
+  function deleteLogin(role, email, time) {
+    let logins = JSON.parse(localStorage.getItem(`${role}Logins`)) || [];
+    logins = logins.filter(entry => !(entry.email === email && entry.time === time));
+    localStorage.setItem(`${role}Logins`, JSON.stringify(logins));
+    loadLoginHistory();
+  }
+
+  // --- INITIAL LOAD ---
+  window.onload = function() {
+    loadItems();
+    loadLoginHistory();
+    document.getElementById("loginHistoryTable").style.display = "none";
+    document.getElementById("menuManager").style.display = "block";
+  };
+</script>
+</body>
+</html>
